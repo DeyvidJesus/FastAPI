@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block content %}
+<div class="container">
+  <h1>Create Account</h1>
+
+  <form
+    id="formRegister"
+    class="form-register"
+    action="/register"
+    method="post"
+  >
+    <div class="form-group">
+      <label for="name">Full name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        class="form-control"
+        value="{{ name }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        value="{{ email }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password *</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        placeholder="Minimum 6 characters"
+        required
+        minlength="6"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="confirm_password">Confirm password *</label>
+      <input
+        type="password"
+        id="confirm_password"
+        name="confirm_password"
+        class="form-control"
+        placeholder="Enter the password again"
+        required
+      />
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error">
+      <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Create Account</button>
+      <a href="/login" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+
+  <div class="login-link">
+    <p>Already have an account? <a href="/login">Login</a></p>
+  </div>
+</div>
+
+{% endblock %}

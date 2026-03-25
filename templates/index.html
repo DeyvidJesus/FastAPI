@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block title %}Home - {{ super() }}{% endblock %} {%
+block content %}
+<div class="row">
+  <div class="col-md-12">
+    <div class="jumbotron bg-primary text-white p-5 rounded">
+      <h1 class="display-4">🚀 CRM Solutions! 🚀</h1>
+      <p class="lead"></p>
+      <hr class="my-4 bg-white" />
+      <p>Explore the system features through the menu above.</p>
+      <p class="mb-0"><strong>Version: </strong> {{ version }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <h2>👥</h2>
+        <h5 class="card-title">Manage Clients</h5>
+        <p class="card-text">Register, view and manage system clients.</p>
+        <a href="/clients" class="btn btn-primary">Access</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <h2>📚</h2>
+        <h5 class="card-title">Documentation</h5>
+        <p class="card-text">Access the interactive API documentation.</p>
+        <a href="/docs" class="btn btn-primary" target="_blank">Access</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

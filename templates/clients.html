@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block title %}Clients - {{ super() }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div
+    class="header-section"
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    "
+  >
+    <h1 style="margin: 0">Registered Clients</h1>
+    <a href="/clients/new" class="btn btn-primary"> + New Client </a>
+  </div>
+
+  <div class="clients-list">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in clients %}
+        <tr>
+          <td>{{ client.id_ }}</td>
+          <td><a href="/clients/{{ client.id_ }}">{{ client.name }}</a></td>
+          <td>{{ client.email }}</td>
+          <td>{{ client.phone }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

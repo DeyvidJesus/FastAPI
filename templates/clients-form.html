@@ -1,0 +1,93 @@
+{% extends "base.html" %} {% block title %}{{ 'Edit' if client else 'New' }}
+Client - {{ super() }}{% endblock %} {% block content %}
+<div class="container">
+  <h1>{{ 'Edit' if client else 'Register New' }} Client {{client_id}}</h1>
+
+  <form id="formClient" class="form-client">
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        class="form-control"
+        value="{{ client.name if client else '' }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        value="{{ client.email if client else '' }}"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone *</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        class="form-control"
+        placeholder="(00) 00000-0000"
+        value="{{ client.phone if client else '' }}"
+        required
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ 'Update' if client else 'Register' }} Client
+      </button>
+      <a href="/clients" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Define if it's edit or create
+  const isEdit = {{ 'true' if client else 'false' }};
+  const clientId = {{ client.id_ if client else 'null' }};
+
+  document.getElementById('formClient').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value
+      };
+
+      try {
+          const url = isEdit ? `/api/v1/clients/${clientId}` : '/api/v1/clients/';
+          const method = isEdit ? 'PUT' : 'POST';
+
+          const response = await fetch(url, {
+              method: method,
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(formData)
+          });
+
+          if (response.ok) {
+              showToast(`Client ${isEdit ? 'updated' : 'registered'} successfully!`, 'success');
+              setTimeout(() => {
+                  window.location.href = '/clients';
+              }, 1500);
+          } else {
+              const error = await response.json();
+              showToast(`Error ${isEdit ? 'updating' : 'registering'} client: ` + (error.detail || 'Unknown error'), 'danger');
+          }
+      } catch (error) {
+          showToast(`Error ${isEdit ? 'updating' : 'registering'} client: ` + error.message, 'danger');
+      }
+  });
+</script>
+{% endblock %}

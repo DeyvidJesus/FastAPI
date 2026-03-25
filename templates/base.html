@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}CRM{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='/css/style.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="/"> CRM Solutions </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            {% if request.cookies.get("session_token") %}
+            <!-- Links visible only for logged in users -->
+            <li class="nav-item">
+              <a class="nav-link" href="/">🏠 Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/clients">👥 Clients</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/docs" target="_blank">📚 API Docs</a>
+            </li>
+            <li class="nav-item">
+              <div class="user-info">
+                <a
+                  href="/logout"
+                  class="nav-link"
+                  onclick="return confirm('Are you sure you want to logout?');"
+                  >➜] Logout</a
+                >
+              </div>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="/login">🔐 Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/register">📝 Register</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container my-5">{% block content %} {% endblock %}</main>
+    <footer class="bg-light py-4 mt-5">
+      <div class="container text-center">
+        <p class="text-muted mb-0">
+          © 2026 CRM Solutions | {% if request.cookies.get("session_token") %}
+          <a href="/docs">API Documentation</a>
+          {% else %}
+          <a href="/login">Login</a>
+          {% endif %}
+        </p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+  </body>
+</html>

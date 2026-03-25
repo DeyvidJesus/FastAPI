@@ -1,7 +1,12 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
+from app.routes import login
 from app.routes import client
+
+templates = Jinja2Templates(directory="templates")
 
 app = FastAPI(
     title="CRM API",
@@ -9,25 +14,17 @@ app = FastAPI(
     version="1.0.0",
 )
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(client.router)
+app.include_router(client.front_router)
+app.include_router(login.router)
 
-
-@app.get("/")
+@app.get("/health")
 async def root():
-    return {"message": "Welcome to the CRM API!"}
+    return {"status": "OK"}
 
 
-@app.get("/dashboard", response_class=HTMLResponse)
-async def dashboard():
-    html_content = """
-    <html>
-        <head>
-            <title>CRM Dashboard</title>
-        </head>
-        <body>
-            <h1>CRM Dashboard</h1>
-            <p>Welcome to the CRM Dashboard! Here you can manage clients, service orders, and billing.</p>
-        </body>
-    </html>
-    """
+@app.get("/", response_class=HTMLResponse)
+async def dashboard(request: Request):
+    html_content = templates.TemplateResponse("index.html", {"request": request, "version": "1.0.0"}).body.decode("utf-8")
     return HTMLResponse(content=html_content, status_code=200)
