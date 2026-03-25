@@ -3,7 +3,7 @@ from contextlib import contextmanager
 
 
 class LocalDatabase:
-    def __init__(self, db_path='crm.db'):
+    def __init__(self, db_path="crm.db"):
         self.db_path = db_path
         self.initialize_db()
 
@@ -22,11 +22,11 @@ class LocalDatabase:
     def initialize_db(self):
         with self.connect() as conn:
             cursor = conn.cursor()
-            cursor.execute('''
+            cursor.execute("""
                 CREATE TABLE IF NOT EXISTS clients (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name TEXT NOT NULL,
                     email TEXT NOT NULL,
                     phone TEXT NOT NULL
                 )
-            ''')
+            """)

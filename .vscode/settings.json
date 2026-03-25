@@ -4,5 +4,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "always"
   },
-  "python.analysis.typeCheckingMode": "basic"
+  "python.analysis.typeCheckingMode": "basic",
+  "python.pythonPath": "venv/bin/python3.14",
+  "python-envs.defaultEnvManager": "ms-python.python:pyenv"
 }

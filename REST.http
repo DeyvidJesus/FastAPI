@@ -1,0 +1,33 @@
+### GET ALL CLIENTS
+
+GET http://localhost:8000/clients
+
+### GET CLIENT BY ID
+
+GET http://localhost:8000/clients/2
+
+### CREATE CLIENT
+
+POST http://localhost:8000/clients
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "johndoe@example.com",
+  "phone": "1234567890"
+}
+
+### UPDATE CLIENT
+
+PUT http://localhost:8000/clients/2
+Content-Type: application/json
+
+{
+    "name": "John Doe Updated",
+    "email": "johndoeupdated@example.com",
+    "phone": "0987654321"
+}
+
+### DELETE CLIENT
+
+DELETE http://localhost:8000/clients/4
